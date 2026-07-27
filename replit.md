@@ -1,6 +1,6 @@
-# [Project name]
+# بيس ماركت — متجر eFootball
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+لوحة تشغيل عربية لمتجر مستقل لشحن الكوينز وحسابات eFootball / بيس، مع صلاحيات واضحة للمالك والأدمنز.
 
 ## Run & Operate
 
@@ -36,11 +36,16 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- لوحة عربية باتجاه RTL لإدارة متجر eFootball / بيس فقط.
+- بانر عروض للشحن والكوينز وحسابات الموسم.
+- طلبات حسابات يعرضها الأدمنز، ولا تظهر في المتجر إلا بعد قرار مالك المتجر.
+- أزرار قبول ورفض للمالك، مع تبديل تجريبي يوضح الفرق بين صلاحيات المالك والأدمن.
+- بحث وتصفية حسب اللاعب والأدمن وحالة الطلب، مع إضافة عروض جديدة محليًا في المعاينة التجريبية.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- الواجهة عربية بالكامل ولا تدعم الإنجليزية في تجربة المستخدم الحالية.
+- التصميم يجب أن يكون احترافيًا ومبنيًا على منطق واضح لمتجر eFootball / بيس، وليس منصة مرتبطة بلعبة FC.
 
 ## Gotchas
 
