@@ -4,29 +4,35 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port from `$PORT`, defaults to 8080 in dev)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/db run push` — push DB schema changes to the dev database (dev only)
+- Health check endpoint: `GET /api/healthz` → `{ "status": "ok" }`
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
+- pnpm workspaces, Node.js 20 (v20.20.0), TypeScript 5.9
 - API: Express 5
-- DB: PostgreSQL + Drizzle ORM
+- DB: PostgreSQL 16 + Drizzle ORM (Replit managed; `DATABASE_URL` is set automatically)
 - Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- API codegen: Orval (from OpenAPI spec in `lib/api-spec/`)
+- Build: esbuild (CJS bundle via `artifacts/api-server/build.mjs`)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/api-server/` — Express 5 API server (entry: `src/index.ts`, routes: `src/routes/`)
+- `lib/db/` — Drizzle ORM schema and DB client (`src/schema/index.ts` — currently empty, add tables here)
+- `lib/api-spec/` — OpenAPI spec (source of truth for API contracts)
+- `lib/api-zod/` — Zod schemas generated from the OpenAPI spec
+- `lib/api-client-react/` — React Query hooks generated from the OpenAPI spec
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- `DATABASE_URL` is runtime-managed by Replit — never set it manually; it is always available in the environment.
+- API routes are mounted under `/api` prefix in `app.ts`.
+- The DB schema (`lib/db/src/schema/index.ts`) is the source of truth; run `pnpm --filter @workspace/db run push` after any schema change to sync the dev database.
 
 ## Product
 
@@ -38,7 +44,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always run `pnpm install` from the workspace root before starting workflows; artifact-level `node_modules` are linked from the root store.
+- The DB schema is empty by default — define tables in `lib/db/src/schema/` and push before using Drizzle queries in routes.
 
 ## Pointers
 
